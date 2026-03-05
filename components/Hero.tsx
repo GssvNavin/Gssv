@@ -1,8 +1,7 @@
 'use client'
 
-import { useRef, useState, ChangeEvent } from 'react'
 import { motion } from 'framer-motion'
-import { Upload, ChevronDown, Linkedin, FileText, Github } from 'lucide-react'
+import { ChevronDown, Linkedin, FileText, Github } from 'lucide-react'
 
 const stagger = {
   container: { hidden: {}, show: { transition: { staggerChildren: 0.12 } } },
@@ -13,15 +12,6 @@ const stagger = {
 }
 
 export default function Hero() {
-    
-  const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]
-    if (!f) return
-    const reader = new FileReader()
-    reader.onload = ev => setAvatar(ev.target?.result as string)
-    reader.readAsDataURL(f)
-  }
-
   return (
     <section
       id="hero"
@@ -42,7 +32,6 @@ export default function Hero() {
           className="absolute -bottom-48 left-1/4 w-[500px] h-[500px] rounded-full"
           style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 65%)' }}
         />
-        {/* Grid lines */}
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{
@@ -59,8 +48,8 @@ export default function Hero() {
           {/* Left — content */}
           <motion.div variants={stagger.container} initial="hidden" animate="show">
             <motion.div variants={stagger.item} className="inline-flex items-center gap-2 mb-6">
-              <span className="w-2 h-2 rounded-full bg-accent2 animate-pulse" />
-              <span className="text-xs font-bold tracking-[0.18em] uppercase text-accent2">
+              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+              <span className="text-xs font-bold tracking-[0.18em] uppercase text-sky-400">
                 Open to Senior Architect Roles
               </span>
             </motion.div>
@@ -75,7 +64,7 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p variants={stagger.item} className="text-blue-200 text-lg font-medium mb-5">
-              GCP Data & AI Architect · Snowflake · Azure · 11 Years Experience
+              GCP Data &amp; AI Architect · Snowflake · Azure · 11 Years Experience
             </motion.p>
 
             <motion.p
@@ -125,7 +114,7 @@ export default function Hero() {
                 className="text-white/50 hover:text-white transition-colors">
                 <FileText size={20} />
               </a>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/GssvNavin" target="_blank" rel="noopener noreferrer"
                 className="text-white/50 hover:text-white transition-colors">
                 <Github size={20} />
               </a>
@@ -146,36 +135,21 @@ export default function Hero() {
               {/* Avatar */}
               <div className="relative">
                 <div
-                  className="w-40 h-40 rounded-full overflow-hidden cursor-pointer flex items-center justify-center group"
+                  className="w-40 h-40 rounded-full overflow-hidden"
                   style={{ border: '3px solid rgba(255,255,255,0.25)', background: '#1a4880' }}
-                  
                 >
-                  {avatar ? (
-                    <img src={avatar} alt="Navin" className="w-full h-full object-cover" style={{ objectPosition: "center 10%" }} />
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 text-white/60 group-hover:text-white/90 transition-colors">
-                      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                      </svg>
-                      <span className="text-xs text-center leading-tight px-2">Click to add<br/>your photo</span>
-                    </div>
-                  )}
+                  <img
+                    src="/navin.png"
+                    alt="Navin G.S.S.V"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: 'center 8%' }}
+                  />
                 </div>
-                <motion.div
-                  className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shadow-lg"
-                  style={{ background: '#0ea5e9' }}
-                  whileHover={{ scale: 1.1 }}
-                  
-                >
-                  <Upload size={14} className="text-white" />
-                </motion.div>
               </div>
-              
 
               <div className="text-center">
                 <p className="text-white font-semibold text-lg font-serif">Navin G.S.S.V</p>
-                <p className="text-blue-200 text-sm">GCP Data & AI Architect</p>
+                <p className="text-blue-200 text-sm">GCP Data &amp; AI Architect</p>
               </div>
 
               {/* Stats grid */}
@@ -205,8 +179,8 @@ export default function Hero() {
               className="px-4 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-2"
               style={{ background: 'rgba(14,165,233,0.25)', border: '1px solid rgba(14,165,233,0.4)' }}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent2" />
-              Retail & FinTech Expert
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+              Retail &amp; FinTech Expert
             </motion.div>
           </motion.div>
         </div>

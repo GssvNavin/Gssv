@@ -1,8 +1,7 @@
 'use client'
 
-import { useRef, useState, ChangeEvent } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
 import FadeIn from './FadeIn'
 
 const projects = [
@@ -20,30 +19,30 @@ const projects = [
   {
     id: 'p2',
     type: 'Analytics · FinTech',
-    defaultImage: '/powerbi-dashboard.png',
     emoji: '📊',
+    defaultImage: '/powerbi-dashboard.png',
     title: 'Power BI Executive Dashboard Suite',
     desc: 'A suite of three strategic dashboards — Financial Performance, Operations, and Executive — delivering real-time KPIs and data-driven intelligence to senior stakeholders.',
-    impact: 'Enabled executive-level data-driven decision making',
+    impact: '120% BI adoption increase · 60% reduction in ad-hoc reporting',
     tags: ['Power BI', 'FinTech', 'KPI Design', 'DAX'],
     accentColor: '#3b82c4',
   },
   {
     id: 'p3',
     type: 'Data Engineering · Cloud',
-    defaultImage: '/enterprise-data-platform.png',
     emoji: '🏗️',
-    title: 'Enterprise Data Platform',
-    desc: 'Designed a cloud-native, scalable data platform with high-volume ingestion pipelines, transformation layers, and governed analytics built on Azure Data Factory and Snowflake.',
-    impact: 'Governed, cost-efficient platform serving enterprise analytics at scale',
-    tags: ['Azure Data Factory', 'Snowflake', 'SQL Server', 'Data Governance'],
+    defaultImage: '/enterprise-data-platform.png',
+    title: 'Enterprise Data Platform (QBrainX)',
+    desc: 'Cloud-native healthcare compliance platform on GCP validating CMS-2552 cost reporting data against 1.27M+ hospital records daily with real-time pipelines.',
+    impact: '75% audit complexity reduction · 60% latency improvement',
+    tags: ['GCP', 'BigQuery', 'Dataform', 'Informatica'],
     accentColor: '#1a4880',
   },
   {
     id: 'p4',
     type: 'Data Quality · Snowflake',
-    defaultImage: '/data-quality.png',
     emoji: '✅',
+    defaultImage: '/data-quality.png',
     title: 'Automated Data Quality Framework',
     desc: 'Built an automated validation system across enterprise datasets — schema validation, completeness checks, and anomaly detection using Snowflake Snowpark and Python.',
     impact: 'Improved data reliability · Reduced manual QA effort significantly',
@@ -53,50 +52,26 @@ const projects = [
 ]
 
 function ProjectCard({ project }: { project: typeof projects[0] }) {
-  const [img, setImg] = useState<string | null>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
-
-  const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]
-    if (!f) return
-    const reader = new FileReader()
-    reader.onload = ev => setImg(ev.target?.result as string)
-    reader.readAsDataURL(f)
-  }
-
   return (
     <motion.div
       whileHover={{ y: -6 }}
-      transition={{ duration: 0.25, ease: [0.22,1,0.36,1] }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="bg-white rounded-2xl border border-blue-100 overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col"
     >
       {/* Image area */}
       <div
-        className="h-48 relative cursor-default group flex items-center justify-center overflow-hidden"
+        className="h-48 relative flex items-center justify-center overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)' }}
-        onClick={() => fileRef.current?.click()}
       >
-        {img ? (
-          <>
-            <img src={img} alt={project.title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-              < size={20} className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-          </>
+        {project.defaultImage ? (
+          <img
+            src={project.defaultImage}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
         ) : (
-          <div className="flex flex-col items-center gap-3 text-center px-4">
-            <div className="text-4xl">{project.emoji}</div>
-            <div
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white shadow-sm"
-              style={{ background: project.accentColor }}
-            >
-              < size={12} />
-               Screenshot
-            </div>
-            <p className="text-slate-400 text-xs">Click to add project image</p>
-          </div>
+          <div className="text-5xl">{project.emoji}</div>
         )}
-        
 
         {/* Type badge */}
         <div
@@ -130,15 +105,15 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 bg-white">
+    <section id="projects" className="py-24 bg-slate-50">
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
-          <p className="section-tag mb-3">Featured Projects</p>
+          <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-sky-500 mb-3">Featured Projects</p>
           <h2 className="font-serif text-4xl md:text-5xl text-blue-900 leading-tight mb-4 tracking-tight">
             Work That Makes <span className="italic text-blue-600">an Impact</span>
           </h2>
-          <div className="w-16 h-1 bg-accent rounded-full mb-4" />
-          <p className="text-slate-500 max-w-xl mb-14 text-[1.02rem]">
+          <div className="w-14 h-1 bg-sky-400 rounded-full mb-4" />
+          <p className="text-slate-500 max-w-xl mb-14 text-base">
             A selection of AI, data engineering, and analytics projects across domains.
           </p>
         </FadeIn>
